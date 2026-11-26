@@ -2,8 +2,8 @@ export const aboutMe = {
   name: "Mayesha Mumtaz Soumy",
   title: "MERN Stack Developer",
   contact: {
-    email: "soumy.dev@gmail.com",
-    phone: "+8801XXXXXXXXX",
+    email: "soumyrhmn234@gmail.com",
+    phone: "+8801881979246",
     location: "Dhaka, Bangladesh",
   },
   bio: `
@@ -12,27 +12,27 @@ With expertise in React, Node.js, Express.js, and MongoDB, I enjoy building full
 I love writing clean, maintainable code and continuously learning new technologies to improve my craft.
   `,
   skills: [
-    "HTML5", 
-    "CSS3", 
-    "JavaScript (ES6+)", 
+    "HTML5",
+    "CSS3",
+    "JavaScript (ES6+)",
     "React.js",
-    "Next.js", 
-    "Node.js", 
-    "Express.js", 
-    "MongoDB", 
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
     "PostgreSQL",
     "Prisma",
-    "Tailwind CSS", 
-    "Bootstrap", 
+    "Tailwind CSS",
+    "Bootstrap",
     "Firebase",
     "Hostinger VPS & AWS (EC2, S3, IVS)",
     "PSD to HTML",
     "XD to HTML"
   ],
   hobbies: [
-    "UI Design", 
-    "Traveling", 
-    "Reading Tech Blogs", 
+    "UI Design",
+    "Traveling",
+    "Reading Tech Blogs",
     "Photography"
   ],
   portfolioHighlights: `

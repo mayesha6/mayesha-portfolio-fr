@@ -28,6 +28,11 @@ export interface IPostResponse {
   meta: IMeta;
 }
 
+export interface IRepoLink {
+  label: string;
+  url: string;
+}
+
 export interface IProject {
   id: string | number;
   title: string;
@@ -36,6 +41,7 @@ export interface IProject {
   techStack: string[];
   livelink?: string;
   repolink?: string;
+  repoLinks?: IRepoLink[];
   views?: number;
   createdAt?: string;
   updatedAt?: string;

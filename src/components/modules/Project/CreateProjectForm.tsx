@@ -3,11 +3,18 @@
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 import { createProject } from "@/actions/createProject";
+import { IRepoLink } from "@/types";
+import { validateAndNormalizeRepoLinks } from "@/lib/projectLinks";
 import CloudinaryImageUpload from "./CloudinaryImageUpload";
+import RepoLinksInput from "./RepoLinksInput";
 
 export default function CreateProjectForm() {
   const [error, setError] = useState<string | null>(null);
   const [thumbnailUrl, setThumbnailUrl] = useState("");
+  const [repoLinks, setRepoLinks] = useState<IRepoLink[]>([
+    { label: "Frontend", url: "" },
+    { label: "Backend", url: "" },
+  ]);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -24,15 +31,24 @@ export default function CreateProjectForm() {
     const content = formData.get("content")?.toString().trim();
     const thumbnail = thumbnailUrl.trim();
     const livelink = formData.get("livelink")?.toString().trim();
-    const repolink = formData.get("repolink")?.toString().trim();
     const techStack = formData.get("techStack")?.toString().trim();
 
-    if (!title || !content || !thumbnail || !techStack || !livelink || !repolink) {
+    const { links: validRepoLinks, error: repoError } =
+      validateAndNormalizeRepoLinks(repoLinks);
+
+    if (!title || !content || !thumbnail || !techStack || !livelink) {
       setError("All fields including project image are required!");
       return;
     }
 
+    if (repoError) {
+      setError(repoError);
+      return;
+    }
+
     formData.set("thumbnail", thumbnail);
+    formData.set("repoLinks", JSON.stringify(validRepoLinks));
+    formData.set("repolink", validRepoLinks[0].url);
     setError(null);
     setIsSubmitting(true);
 
@@ -111,17 +127,7 @@ export default function CreateProjectForm() {
         />
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-foreground">
-          Repository Link
-        </label>
-        <input
-          type="url"
-          name="repolink"
-          placeholder="https://github.com/username/repo"
-          className="p-2 mt-1 block w-full rounded-md border border-border bg-background text-foreground shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-        />
-      </div>
+      <RepoLinksInput value={repoLinks} onChange={setRepoLinks} />
 
       <div>
         <label className="block text-sm font-medium text-foreground">
