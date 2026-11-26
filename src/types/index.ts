@@ -32,8 +32,11 @@ export interface IProject {
   id: string | number;
   title: string;
   content: string;
-  thumbnail: string;
+  thumbnail?: string;
   techStack: string[];
-  livelink: string;
-  repolink: string;
+  livelink?: string;
+  repolink?: string;
+  views?: number;
+  createdAt?: string;
+  updatedAt?: string;
 }

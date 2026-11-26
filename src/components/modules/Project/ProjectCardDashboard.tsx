@@ -102,26 +102,30 @@ export default function ProjectCardDashboard({
       </div>
 
       
-      {project.thumbnail ? (
-        <div className="relative h-56 w-full overflow-hidden">
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
-      ) : (
-        <div className="h-56 w-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-300">
-          No Image
-        </div>
-      )}
+      <Link href={`/projects/${project.id}`} className="block">
+        {project.thumbnail ? (
+          <div className="relative h-56 w-full overflow-hidden">
+            <Image
+              src={project.thumbnail}
+              alt={project.title}
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+        ) : (
+          <div className="h-56 w-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-300">
+            No Image
+          </div>
+        )}
+      </Link>
 
   
       <div className="p-6">
-        <h3 className="text-xl font-bold mb-2 group-hover:text-[#FDC435] transition-colors">
-          {project.title}
-        </h3>
+        <Link href={`/projects/${project.id}`} className="block">
+          <h3 className="text-xl font-bold mb-2 group-hover:text-[#FDC435] transition-colors">
+            {project.title}
+          </h3>
+        </Link>
 
         <p className="text-gray-700 dark:text-gray-300 mb-4 line-clamp-3">
           {project.content}

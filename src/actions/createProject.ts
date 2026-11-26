@@ -10,7 +10,8 @@ export const createProject = async (data: FormData) => {
     techStack: projectInfo.techStack
       .toString()
       .split(",")
-      .map((tech) => tech.trim()),
+      .map((tech) => tech.trim())
+      .filter(Boolean),
   };
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/project`, {
     method: "POST",

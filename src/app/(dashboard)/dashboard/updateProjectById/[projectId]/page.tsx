@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import CloudinaryImageUpload from "@/components/modules/Project/CloudinaryImageUpload";
 
 const UpdateProjectById = () => {
   const { projectId } = useParams();
@@ -16,6 +17,7 @@ const UpdateProjectById = () => {
   const [project, setProject] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => {
     const fetchProject = async () => {
@@ -96,15 +98,12 @@ const UpdateProjectById = () => {
           />
         </div>
 
-        <div>
-          <label className="font-medium">Thumbnail URL</label>
-          <Input
-            value={project?.thumbnail || ""}
-            onChange={(e) =>
-              setProject({ ...project, thumbnail: e.target.value })
-            }
-          />
-        </div>
+        <CloudinaryImageUpload
+          label="Project Image"
+          value={project?.thumbnail || ""}
+          onChange={(url) => setProject({ ...project, thumbnail: url })}
+          onUploadingChange={setUploadingImage}
+        />
 
         <div>
           <label className="font-medium">Live Site Link</label>
@@ -144,7 +143,7 @@ const UpdateProjectById = () => {
 
         <Button
           type="submit"
-          disabled={saving}
+          disabled={saving || uploadingImage}
           className="rounded-full w-full py-2"
         >
           {saving ? "Saving..." : "Save Changes"}

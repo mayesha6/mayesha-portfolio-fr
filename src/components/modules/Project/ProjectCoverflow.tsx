@@ -85,7 +85,7 @@ export default function ProjectCoverflow({ projects }: { projects: IProject[] })
                 pointerEvents: isHidden ? "none" : "auto",
               }}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} disableNavigation={!isActive} />
             </div>
           );
         })}
