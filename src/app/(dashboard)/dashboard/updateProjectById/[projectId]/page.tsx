@@ -9,12 +9,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import CloudinaryImageUpload from "@/components/modules/Project/CloudinaryImageUpload";
+import RepoLinksInput from "@/components/modules/Project/RepoLinksInput";
+import { IRepoLink } from "@/types";
+import {
+  getProjectRepoLinks,
+  validateAndNormalizeRepoLinks,
+} from "@/lib/projectLinks";
 
 const UpdateProjectById = () => {
   const { projectId } = useParams();
   const router = useRouter();
 
   const [project, setProject] = useState<any>(null);
+  const [repoLinks, setRepoLinks] = useState<IRepoLink[]>([
+    { label: "Frontend", url: "" },
+    { label: "Backend", url: "" },
+  ]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -26,7 +36,15 @@ const UpdateProjectById = () => {
           `${process.env.NEXT_PUBLIC_BASE_API}/project/${projectId}`
         );
         const data = await res.json();
-        setProject(data?.data);
+        const loaded = data?.data;
+        setProject(loaded);
+
+        if (loaded) {
+          const existingLinks = getProjectRepoLinks(loaded);
+          if (existingLinks.length > 0) {
+            setRepoLinks(existingLinks);
+          }
+        }
       } catch (error) {
         toast.error("Failed to load project data!");
       } finally {
@@ -38,6 +56,15 @@ const UpdateProjectById = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const { links: validRepoLinks, error: repoError } =
+      validateAndNormalizeRepoLinks(repoLinks);
+
+    if (repoError) {
+      toast.error(repoError);
+      return;
+    }
+
     setSaving(true);
 
     try {
@@ -51,7 +78,8 @@ const UpdateProjectById = () => {
             content: project.content,
             thumbnail: project.thumbnail,
             livelink: project.livelink,
-            repolink: project.repolink,
+            repolink: validRepoLinks[0].url,
+            repoLinks: validRepoLinks,
             techStack: project.techStack,
           }),
         }
@@ -115,15 +143,7 @@ const UpdateProjectById = () => {
           />
         </div>
 
-        <div>
-          <label className="font-medium">Repository Link</label>
-          <Input
-            value={project?.repolink || ""}
-            onChange={(e) =>
-              setProject({ ...project, repolink: e.target.value })
-            }
-          />
-        </div>
+        <RepoLinksInput value={repoLinks} onChange={setRepoLinks} />
 
         <div>
           <label className="font-medium">Tech Stack (comma separated)</label>

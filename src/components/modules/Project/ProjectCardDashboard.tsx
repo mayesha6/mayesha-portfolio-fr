@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Laptop, Network } from "lucide-react";
+import { getProjectRepoLinks } from "@/lib/projectLinks";
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -146,7 +147,7 @@ export default function ProjectCardDashboard({
         )}
 
     
-        <div className="flex justify-between">
+        <div className="flex flex-wrap justify-between items-center gap-2">
           {project.livelink ? (
             <Link
               href={project.livelink}
@@ -161,19 +162,24 @@ export default function ProjectCardDashboard({
             </span>
           )}
 
-          {project.repolink ? (
-            <Link
-              href={project.repolink}
-              target="_blank"
-              className="text-gray-600 hover:underline text-sm flex items-center gap-1"
-            >
-              <Laptop size={20} /> View Code
-            </Link>
-          ) : (
-            <span className="text-gray-400 text-sm flex items-center gap-1">
-              <Laptop size={20} /> No Repo
-            </span>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {getProjectRepoLinks(project).length > 0 ? (
+              getProjectRepoLinks(project).map((repo, idx) => (
+                <Link
+                  key={`${repo.label}-${idx}`}
+                  href={repo.url}
+                  target="_blank"
+                  className="text-gray-600 dark:text-gray-300 hover:underline text-sm flex items-center gap-1"
+                >
+                  <Laptop size={18} /> {repo.label}
+                </Link>
+              ))
+            ) : (
+              <span className="text-gray-400 text-sm flex items-center gap-1">
+                <Laptop size={18} /> No Repo
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </div>
