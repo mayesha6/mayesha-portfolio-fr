@@ -28,7 +28,7 @@ export const createBlog = async (data: FormData) => {
   const result = await res.json();
   console.log(result)
   if (result?.data?.id) {
-    revalidateTag("BLOGS")
+    revalidateTag("BLOGS", "max")
     redirect("/");
   }
 

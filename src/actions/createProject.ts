@@ -24,7 +24,7 @@ export const createProject = async (data: FormData) => {
   const result = await res.json();
   console.log(result)
   if (result?.data?.id) {
-    revalidateTag("PROJECT")
+    revalidateTag("PROJECT", "max")
     redirect("/");
   }
 
