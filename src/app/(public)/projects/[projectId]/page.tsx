@@ -8,6 +8,7 @@ import { fetchWithTimeout } from "@/helpers/fetchWithTimeout";
 import { fallbackProjects } from "@/data/fallbackData";
 import { IProject } from "@/types";
 import { Button } from "@/components/ui/button";
+import { getProjectRepoLinks } from "@/lib/projectLinks";
 
 const getProjectById = cache(async (projectId: string): Promise<IProject | null> => {
   if (!projectId.startsWith("fb-")) {
@@ -62,6 +63,8 @@ export default async function ProjectDetailsPage({
   if (!project) {
     notFound();
   }
+
+  const repoLinks = getProjectRepoLinks(project);
 
   return (
     <section className="min-h-screen bg-secondary/40 pt-28 pb-16 px-4 sm:px-6">
@@ -138,7 +141,7 @@ export default async function ProjectDetailsPage({
               </p>
             </div>
 
-            {(project.livelink || project.repolink) && (
+            {(project.livelink || repoLinks.length > 0) && (
               <div className="flex flex-wrap gap-3 pt-4 border-t border-border/50">
                 {project.livelink && (
                   <Button asChild className="rounded-full px-6">
@@ -154,19 +157,24 @@ export default async function ProjectDetailsPage({
                   </Button>
                 )}
 
-                {project.repolink && (
-                  <Button asChild variant="outline" className="rounded-full px-6">
+                {repoLinks.map((repo, idx) => (
+                  <Button
+                    key={`${repo.label}-${idx}`}
+                    asChild
+                    variant="outline"
+                    className="rounded-full px-6"
+                  >
                     <Link
-                      href={project.repolink}
+                      href={repo.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2"
                     >
                       <Laptop size={16} />
-                      <span>GitHub Code</span>
+                      <span>{repo.label}</span>
                     </Link>
                   </Button>
-                )}
+                ))}
               </div>
             )}
           </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Laptop, ExternalLink } from "lucide-react";
 import { IProject } from "@/types";
+import { getProjectRepoLinks } from "@/lib/projectLinks";
 
 export default function ProjectCard({
   project,
@@ -12,6 +13,10 @@ export default function ProjectCard({
   project: IProject;
   disableNavigation?: boolean;
 }) {
+  const repoLinks = getProjectRepoLinks(project);
+  const visibleRepos = repoLinks.slice(0, 2);
+  const extraRepoCount = repoLinks.length - visibleRepos.length;
+
   const detailsBody = (
     <>
       <div className="relative h-48 w-full overflow-hidden bg-muted shrink-0">
@@ -70,41 +75,58 @@ export default function ProjectCard({
         </Link>
       )}
 
-      <div className="px-6 pb-6 pt-4 mx-0 flex justify-between items-center border-t border-border/40">
+      <div className="px-6 pb-5 pt-3.5 flex flex-wrap justify-between items-center gap-2 border-t border-border/40">
         {project.livelink ? (
           <Link
             href={project.livelink}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="text-primary hover:text-primary/80 text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="text-primary hover:text-primary/80 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <ExternalLink size={16} />
+            <ExternalLink size={15} />
             <span>Live Preview</span>
           </Link>
         ) : (
-          <span className="text-muted-foreground/60 text-sm flex items-center gap-1.5">
-            <ExternalLink size={16} />
+          <span className="text-muted-foreground/60 text-xs sm:text-sm flex items-center gap-1.5">
+            <ExternalLink size={15} />
             <span>No Live Link</span>
           </span>
         )}
-        {project.repolink ? (
-          <Link
-            href={project.repolink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="text-muted-foreground hover:text-foreground text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-          >
-            <Laptop size={16} />
-            <span>GitHub Code</span>
-          </Link>
-        ) : (
-          <span className="text-muted-foreground/60 text-sm flex items-center gap-1.5">
-            <Laptop size={16} />
-            <span>No Repo</span>
-          </span>
-        )}
+
+        <div className="flex flex-wrap items-center gap-3">
+          {visibleRepos.length > 0 ? (
+            <>
+              {visibleRepos.map((repo, idx) => (
+                <Link
+                  key={`${repo.label}-${idx}`}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-muted-foreground hover:text-foreground text-xs sm:text-sm font-medium flex items-center gap-1 transition-colors cursor-pointer"
+                >
+                  <Laptop size={15} />
+                  <span>{repo.label}</span>
+                </Link>
+              ))}
+              {extraRepoCount > 0 && (
+                <Link
+                  href={`/projects/${project.id}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-xs font-semibold text-primary hover:underline"
+                >
+                  +{extraRepoCount} more
+                </Link>
+              )}
+            </>
+          ) : (
+            <span className="text-muted-foreground/60 text-xs sm:text-sm flex items-center gap-1">
+              <Laptop size={15} />
+              <span>No Repo</span>
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
